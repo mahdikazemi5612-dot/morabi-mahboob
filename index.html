@@ -1,1 +1,101 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مربی محبوب</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101010;color:#fff;
+ font-family:Tahoma,Arial,sans-serif;text-align:center;
+}
+header{
+ background:#181818;padding:22px;
+ border-bottom:2px solid #d6ad42;
+}
+h1{color:#e5bd55;margin:8px}
+main{max-width:500px;margin:45px auto;padding:20px}
+.card{
+ background:#202020;border:1px solid #b99438;
+ border-radius:15px;padding:25px;
+}
+input{
+ width:100%;padding:14px;margin:8px 0;
+ border:1px solid #777;border-radius:8px;
+ background:#111;color:white;font-size:16px;
+}
+button{
+ background:#d6ad42;color:#111;border:0;
+ padding:13px 22px;border-radius:8px;
+ font-weight:bold;cursor:pointer;margin:7px;
+}
+.hidden{display:none}
+.menu button{width:90%;margin:8px}
+.gold{color:#e5bd55}
+</style>
+</head>
+<body>
+<header>
+<h1>⚽ مربی محبوب</h1>
+<p>بازی آنلاین مدیریت فوتبال</p>
+</header>
+
+<main>
+<div class="card" id="welcome">
+<h2 class="gold">به مربی محبوب خوش آمدید</h2>
+<button onclick="show('login')">ورود</button>
+<button onclick="show('register')">ثبت نام</button>
+</div>
+
+<div class="card hidden" id="login">
+<h2 class="gold">ورود به بازی</h2>
+<input id="loginName" placeholder="نام کاربری">
+<button onclick="enterGame()">ورود به بازی</button>
+<button onclick="show('welcome')">بازگشت</button>
+</div>
+
+<div class="card hidden" id="register">
+<h2 class="gold">ساخت مربی جدید</h2>
+<input id="newName" placeholder="نام مربی">
+<button onclick="register()">ثبت نام</button>
+<button onclick="show('welcome')">بازگشت</button>
+</div>
+
+<div class="card hidden" id="dashboard">
+<h2 class="gold">خوش آمدی مربی!</h2>
+<p id="playerName"></p>
+<div class="menu">
+<button onclick="alert('بخش تیم‌ها در حال ساخت است')">تیم من</button>
+<button onclick="alert('بخش لیگ در حال ساخت است')">لیگ‌ها</button>
+<button onclick="alert('بخش نقل و انتقالات در حال ساخت است')">نقل و انتقالات</button>
+<button onclick="alert('بخش جام‌ها در حال ساخت است')">جام‌ها</button>
+<button onclick="alert('بخش آکادمی در حال ساخت است')">آکادمی</button>
+<button onclick="alert('بخش اخبار در حال ساخت است')">اخبار</button>
+</div>
+<button onclick="show('welcome')">خروج</button>
+</div>
+</main>
+
+<script>
+function show(id){
+ document.querySelectorAll('.card').forEach(x=>x.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+}
+function enterGame(){
+ let name=document.getElementById('loginName').value.trim();
+ if(!name){alert('نام کاربری را وارد کن');return;}
+ document.getElementById('playerName').innerText='مربی: '+name;
+ show('dashboard');
+}
+function register(){
+ let name=document.getElementById('newName').value.trim();
+ if(!name){alert('نام مربی را وارد کن');return;}
+ document.getElementById('playerName').innerText='مربی: '+name;
+ show('dashboard');
+}
+</script>
+</body>
+</html>
+
