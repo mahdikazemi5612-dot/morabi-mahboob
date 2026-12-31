@@ -7,262 +7,187 @@
 <title>مربی محبوب</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101113;color:#eee;font-family:Tahoma,Arial}
-header{height:65px;background:#191a1d;border-bottom:1px solid #b99737;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
-.logo{font-size:23px;color:#e5bd55;font-weight:bold}
-.layout{display:flex;min-height:calc(100vh - 65px)}
-aside{width:210px;background:#191a1d;padding:15px;border-left:1px solid #333}
-aside button{width:100%;margin-bottom:8px;text-align:right;background:#252629;color:#eee;border:1px solid #383838;padding:13px;border-radius:7px}
-aside button:hover{background:#b99737;color:#111}
-main{flex:1;padding:20px;min-width:0}
-h2,h3{color:#e5bd55}
-.card{background:#1c1e21;border:1px solid #38332a;border-radius:12px;padding:16px;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.stat{background:#292a2d;padding:15px;border-radius:9px}
-.stat span{display:block;color:#aaa;font-size:13px}
-.stat b{display:block;color:#e5bd55;font-size:22px;margin-top:9px}
-button{cursor:pointer;background:#d2ad45;color:#171717;border:0;border-radius:7px;padding:10px 15px;font-weight:bold}
-input{background:#111;color:white;border:1px solid #66552b;border-radius:7px;padding:12px;margin:5px}
-table{width:100%;border-collapse:collapse}
-td,th{padding:11px;text-align:center;border-bottom:1px solid #393939}
-th{color:#e5bd55}
-.page{display:none}
-.page.active{display:block}
-.notice{background:#29261d;border-right:3px solid #d2ad45;padding:12px;margin:8px 0}
-.login{max-width:420px;margin:70px auto}
-.login input{width:95%}
-.small{color:#999;font-size:12px}
-@media(max-width:650px){
-.layout{display:block}
-aside{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
-aside button{margin:0}
-main{padding:10px}
-}
+body{margin:0;background:#090909;color:#eee;font-family:tahoma}
+header{background:#17130c;border-bottom:2px solid #c9a33d;padding:18px;text-align:center;color:#e9c45b;font-size:25px;font-weight:bold}
+nav{display:flex;flex-wrap:wrap;justify-content:center;background:#171717;padding:10px;gap:7px}
+button{background:#c9a33d;color:#111;border:0;border-radius:7px;padding:10px;cursor:pointer;font-weight:bold}
+nav button{background:#28231a;color:#e9c45b}
+main{max-width:1100px;margin:auto;padding:15px}
+section{background:#171717;border:1px solid #554321;border-radius:12px;padding:17px;margin:12px 0}
+h2,h3{color:#e9c45b}
+input,select,textarea{background:#0d0d0d;color:white;border:1px solid #665329;border-radius:7px;padding:11px;margin:5px;width:100%;max-width:350px}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:10px;border-bottom:1px solid #4a3b20;text-align:center}
+th{color:#e9c45b;background:#272015}
+.table{overflow:auto}
+.card{display:inline-block;background:#252015;border:1px solid #67532b;border-radius:10px;padding:15px;margin:5px;min-width:130px}
+.gold{color:#e9c45b}
+.hide{display:none}
+a{color:#e9c45b}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">⚽ مربی محبوب</div>
-<div id="topUser">بازی مدیریت فوتبال</div>
-</header>
 
-<div id="loginPage" class="login card">
+<header>⚽ مربی محبوب ⚽</header>
+
+<div id="login">
+<section style="text-align:center">
 <h2>ورود به مربی محبوب</h2>
 <input id="username" placeholder="نام کاربری">
 <input id="password" type="password" placeholder="رمز عبور">
-<input id="club" placeholder="نام باشگاه (فقط ثبت‌نام)">
-<button onclick="register()">ساخت حساب</button>
+<input id="clubname" placeholder="نام باشگاه هنگام ثبت‌نام">
+<button onclick="register()">ثبت‌نام</button>
 <button onclick="login()">ورود</button>
-<p class="small">نسخه آزمایشی؛ حساب‌ها فقط در همین مرورگر ذخیره می‌شوند.</p>
+<p id="message"></p>
+</section>
 </div>
 
-<div id="game" class="layout" style="display:none">
-<aside>
-<button onclick="page('dashboard')">خانه</button>
-<button onclick="page('club')">باشگاه من</button>
-<button onclick="page('squad')">ترکیب بازیکنان</button>
-<button onclick="page('league')">لیگ‌ها</button>
-<button onclick="page('matches')">مسابقات</button>
-<button onclick="page('market')">نقل‌وانتقالات</button>
-<button onclick="page('academy')">آکادمی</button>
-<button onclick="page('cups')">جام‌ها</button>
-<button onclick="page('news')">اخبار</button>
-<button id="ownerBtn" style="display:none" onclick="page('owner')">پنل مالک</button>
+<div id="game" class="hide">
+<nav>
+<button onclick="show('home')">خانه</button>
+<button onclick="show('club')">باشگاه من</button>
+<button onclick="show('league')">جدول لیگ</button>
+<button onclick="show('scorers')">گل‌زنان</button>
+<button onclick="show('players')">بازیکنان</button>
+<button onclick="show('transfer')">نقل‌وانتقالات</button>
+<button onclick="show('academy')">آکادمی</button>
+<button onclick="show('coach')">مربی و ورزشگاه</button>
+<button onclick="show('requests')">درخواست‌ها</button>
+<button onclick="show('cups')">جام‌ها</button>
+<button onclick="show('alliances')">اتحادها</button>
+<button onclick="show('national')">تیم ملی</button>
+<button onclick="show('news')">اخبار</button>
+<button id="ownerButton" onclick="show('owner')">پنل مالک</button>
 <button onclick="logout()">خروج</button>
-</aside>
-
-<main>
-<section id="dashboard" class="page active">
-<div class="card">
-<h2 id="welcome">داشبورد باشگاه</h2>
-<p id="clubTitle"></p>
-<div class="grid">
-<div class="stat"><span>بودجه</span><b id="money">۱٬۰۰۰٬۰۰۰</b></div>
-<div class="stat"><span>سکه</span><b id="coins">۱۰۰</b></div>
-<div class="stat"><span>قدرت تیم</span><b id="power">۰</b></div>
-<div class="stat"><span>امتیاز لیگ</span><b id="points">۰</b></div>
-</div>
-</div>
-<div class="card">
-<h3>مسابقه بعدی</h3>
-<div id="nextMatch">هنوز مسابقه‌ای ثبت نشده است.</div>
-<button onclick="page('matches')">رفتن به مسابقات</button>
-</div>
-<div class="card">
-<h3>آخرین اخبار</h3>
-<div id="latestNews"></div>
-</div>
-</section>
-
-<section id="club" class="page">
-<div class="card">
-<h2>مدیریت باشگاه</h2>
-<p id="clubInfo"></p>
-<h3>تاکتیک تیم</h3>
-<select id="formation">
-<option>4-4-2</option><option>4-3-3</option>
-<option>3-5-2</option><option>4-2-3-1</option>
-</select>
-<button onclick="saveFormation()">ذخیره آرایش</button>
-</div>
-</section>
-
-<section id="squad" class="page">
-<div class="card">
-<h2>ترکیب بازیکنان</h2>
-<p>۱۱ بازیکن اصلی و امکان توسعه نیمکت در نسخه‌های بعدی.</p>
-<div id="playerTable"></div>
-</div>
-</section>
-
-<section id="league" class="page">
-<div class="card">
-<h2>جدول لیگ</h2>
-<p>لیگ‌ها به‌صورت آزمایشی نمایش داده می‌شوند.</p>
-<div id="leagueTable"></div>
-</div>
-</section>
-
-<section id="matches" class="page">
-<div class="card">
-<h2>مسابقات</h2>
-<button onclick="simulate()">شبیه‌سازی مسابقه</button>
-<div id="result" class="notice">آماده مسابقه</div>
-<div id="history"></div>
-</div>
-</section>
-
-<section id="market" class="page">
-<div class="card">
-<h2>بازار نقل‌وانتقالات</h2>
-<p>قیمت پایه = قدرت بازیکن × قدرت بازیکن ÷ ۱۰</p>
-<div id="marketList"></div>
-</div>
-</section>
-
-<section id="academy" class="page">
-<div class="card">
-<h2>آکادمی</h2>
-<p>هزینه پرورش بازیکن: ۵۰٬۰۰۰ پول</p>
-<button onclick="train()">پرورش بازیکن</button>
-<div id="academyResult"></div>
-</div>
-</section>
-
-<section id="cups" class="page">
-<div class="card">
-<h2>جام‌ها</h2>
-<div class="notice">جام حذفی</div>
-<div class="notice">سوپرجام</div>
-<div class="notice">رقابت‌های باشگاهی</div>
-<p class="small">اجرای کامل مسابقات حذفی در مرحله توسعه بازی اضافه می‌شود.</p>
-</div>
-</section>
-
-<section id="news" class="page">
-<div class="card">
-<h2>اخبار و اطلاعیه‌ها</h2>
-<div id="allNews"></div>
-<p><a href="https://t.me/morabi_mahboob">کانال تلگرام</a></p>
-<p><a href="https://rubika.ir/morabi_mahboob">کانال روبیکا</a></p>
-</div>
-</section>
-
-<section id="owner" class="page">
-<div class="card">
-<h2>پنل مالک بازی</h2>
-<p>انتشار اطلاعیه</p>
-<input id="newsInput" placeholder="متن خبر">
-<button onclick="addNews()">انتشار</button>
-<p class="small">این کنترل آزمایشی است و هنوز امنیت سمت سرور ندارد.</p>
-</div>
-</section>
-</main>
+</nav>
+<main id="content"></main>
 </div>
 
 <script>
-const KEY="morabi_prototype_v2";
-let db=JSON.parse(localStorage.getItem(KEY)||'{"users":[],"news":["به مربی محبوب خوش آمدید."],"history":[]}');
-let current=null;
-function save(){localStorage.setItem(KEY,JSON.stringify(db))}
-function me(){return db.users.find(u=>u.name===current)}
+const KEY='morabi_mahboob_v4';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"users":{},"clubs":{},"players":[],"requests":[],"cups":[],"alliances":[],"news":[],"current":""}');
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function me(){return data.current}
+function owner(){return me()==='MAHDI_ADMIN'}
 function register(){
-let n=username.value.trim(),p=password.value,c=club.value.trim();
-if(!n||!p||!c)return alert("هر سه قسمت را پر کن.");
-if(db.users.some(u=>u.name===n))return alert("این نام قبلاً ثبت شده است.");
-db.users.push({name:n,pass:p,club:c,money:1000000,coins:100,points:0,players:[
-["دروازه‌بان","دروازه‌بان",1000],["مدافع ۱","مدافع",950],
-["مدافع ۲","مدافع",950],["مدافع ۳","مدافع",900],
-["مدافع ۴","مدافع",900],["هافبک ۱","هافبک",1000],
-["هافبک ۲","هافبک",1000],["هافبک ۳","هافبک",950],
-["مهاجم ۱","مهاجم",1100],["مهاجم ۲","مهاجم",1050],
-["مهاجم ۳","مهاجم",1000]
-],formation:"4-4-2"});
-save();current=n;enter();
+let u=username.value.trim(),p=password.value,c=clubname.value.trim();
+if(!u||!p||!c)return message.innerText='همه موارد را وارد کن';
+if(data.users[u])return message.innerText='این نام کاربری قبلاً ثبت شده';
+data.users[u]={password:p};
+data.clubs[u]={name:c,coach:'',stadium:'',capacity:5000,academy:1,played:0,w:0,d:0,l:0,gf:0,ga:0,pts:0};
+data.current=u;save();start();
 }
 function login(){
-let n=username.value.trim(),p=password.value;
-let u=db.users.find(x=>x.name===n&&x.pass===p);
-if(!u)return alert("نام کاربری یا رمز اشتباه است.");
-current=n;enter();
+let u=username.value.trim(),p=password.value;
+if(!data.users[u]||data.users[u].password!==p)return message.innerText='اطلاعات ورود اشتباه است';
+data.current=u;save();start();
 }
-function enter(){
-loginPage.style.display="none";game.style.display="flex";
-topUser.textContent=current;
-ownerBtn.style.display=current==="MAHDI_ADMIN"?"block":"none";
-refresh();page("dashboard");
+function logout(){data.current='';save();location.reload()}
+function start(){
+document.getElementById('login').classList.add('hide');
+document.getElementById('game').classList.remove('hide');
+document.getElementById('ownerButton').style.display=owner()?'block':'none';
+show('home');
 }
-function logout(){current=null;game.style.display="none";loginPage.style.display="block"}
-function page(id){
-document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-refresh();
+function box(title,body){return `<section><h2>${title}</h2>${body}</section>`}
+function show(id){
+let c=data.clubs[me()],html='';
+if(id==='home')html=box('داشبورد باشگاه',`
+<h3>${c.name}</h3>
+<div class="card">بازی‌ها <h2>${c.played}</h2></div>
+<div class="card">امتیاز <h2>${c.pts}</h2></div>
+<div class="card">گل زده <h2>${c.gf}</h2></div>
+<div class="card">تفاضل گل <h2>${c.gf-c.ga}</h2></div>
+<p>به بازی مربی محبوب خوش آمدی.</p>`);
+if(id==='club')html=box('صفحه اختصاصی باشگاه',`
+<h3>${c.name}</h3>
+<p>مربی: ${c.coach||'انتخاب نشده'}</p>
+<p>ورزشگاه: ${c.stadium||'انتخاب نشده'}</p>
+<p>ظرفیت: ${c.capacity}</p>
+<h3>افتخارات و نقل‌وانتقالات</h3>
+${data.news.filter(n=>n.club===me()).map(n=>'<p>'+n.text+'</p>').join('')}`);
+if(id==='league'){
+let clubs=Object.keys(data.clubs).map(u=>({u,c:data.clubs[u]})).sort((a,b)=>b.c.pts-a.c.pts||(b.c.gf-b.c.ga)-(a.c.gf-a.c.ga));
+html=box('جدول لیگ',`<div class="table"><table>
+<tr><th>رتبه</th><th>باشگاه</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>گل زده</th><th>گل خورده</th><th>تفاضل گل</th><th>امتیاز</th></tr>
+${clubs.map((x,i)=>`<tr><td>${i+1}</td><td>${x.c.name}</td><td>${x.c.played}</td><td>${x.c.w}</td><td>${x.c.d}</td><td>${x.c.l}</td><td>${x.c.gf}</td><td>${x.c.ga}</td><td>${x.c.gf-x.c.ga}</td><td>${x.c.pts}</td></tr>`).join('')}
+</table></div>`);
 }
-function power(u){return Math.round(u.players.reduce((s,p)=>s+p[2],0)/u.players.length)}
-function refresh(){
-let u=me();if(!u)return;
-welcome.textContent="خوش آمدی "+u.name;
-clubTitle.textContent="باشگاه: "+u.club;
-money.textContent=u.money.toLocaleString("fa-IR");
-coins.textContent=u.coins.toLocaleString("fa-IR");
-points.textContent=u.points.toLocaleString("fa-IR");
-document.getElementById("power").textContent=power(u).toLocaleString("fa-IR");
-clubInfo.textContent="نام باشگاه: "+u.club+" | آرایش: "+u.formation;
-formation.value=u.formation;
-playerTable.innerHTML="<table><tr><th>نام</th><th>پست</th><th>قدرت</th><th>قیمت پایه</th></tr>"+
-u.players.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td><td>${Math.round(p[2]*p[2]/10).toLocaleString("fa-IR")}</td></tr>`).join("")+"</table>";
-leagueTable.innerHTML="<table><tr><th>باشگاه</th><th>قدرت</th><th>امتیاز</th></tr>"+
-db.users.map(x=>`<tr><td>${x.club}</td><td>${power(x)}</td><td>${x.points}</td></tr>`).join("")+"</table>";
-latestNews.innerHTML=db.news.slice(0,3).map(x=>`<div class="notice">${x}</div>`).join("");
-allNews.innerHTML=db.news.map(x=>`<div class="notice">${x}</div>`).join("");
-marketList.innerHTML=[["مهاجم جوان","مهاجم",1200],["هافبک تکنیکی","هافبک",1150],["مدافع قدرتمند","مدافع",1250]].map((p,i)=>`<div class="notice">${p[0]} | قدرت ${p[2]} | قیمت ${Math.round(p[2]*p[2]/10).toLocaleString("fa-IR")} <button onclick="buy(${i})">خرید</button></div>`).join("");
-history.innerHTML=db.history.map(x=>`<div class="notice">${x}</div>`).join("");
+if(id==='players')html=box('بازیکنان باشگاه',`
+<input id="pname" placeholder="نام بازیکن">
+<input id="age" type="number" placeholder="سن، حداقل ۱۷">
+<select id="position"><option>دروازه‌بان</option><option>مدافع</option><option>هافبک</option><option>مهاجم</option></select>
+<input id="power" type="number" placeholder="قدرت">
+<button onclick="addPlayer()">افزودن بازیکن</button>
+<div class="table"><table><tr><th>نام</th><th>سن</th><th>پست</th><th>قدرت</th><th>بازی</th><th>گل</th><th>پاس گل</th></tr>
+${data.players.filter(p=>p.club===me()).map(p=>`<tr><td>${p.name}</td><td>${p.age}</td><td>${p.position}</td><td>${p.power}</td><td>${p.played}</td><td>${p.goals}</td><td>${p.assists}</td></tr>`).join('')}</table></div>`);
+if(id==='scorers'){
+let ps=[...data.players].sort((a,b)=>b.goals-a.goals);
+html=box('جدول گل‌زنان',`<div class="table"><table><tr><th>رتبه</th><th>بازیکن</th><th>باشگاه</th><th>بازی</th><th>گل</th><th>پاس گل</th></tr>${ps.map((p,i)=>`<tr><td>${i+1}</td><td>${p.name}</td><td>${data.clubs[p.club]?.name||''}</td><td>${p.played}</td><td>${p.goals}</td><td>${p.assists}</td></tr>`).join('')}</table></div>`);
 }
-function saveFormation(){me().formation=formation.value;save();refresh();alert("آرایش ذخیره شد.")}
-function buy(i){
-let u=me(),list=[["مهاجم جوان","مهاجم",1200],["هافبک تکنیکی","هافبک",1150],["مدافع قدرتمند","مدافع",1250]],p=list[i],cost=p[2]*p[2]/10;
-if(u.money<cost)return alert("بودجه کافی نیست.");
-u.money-=cost;u.players.push(p);save();refresh();alert("بازیکن خریداری شد.");
+if(id==='transfer')html=box('نقل‌وانتقالات',`
+<p>قیمت بازیکن خودکار محاسبه نمی‌شود؛ فروشنده قیمت را تعیین می‌کند.</p>
+<select id="sellPlayer">${data.players.filter(p=>p.club===me()).map(p=>`<option value="${p.id}">${p.name}</option>`)}</select>
+<input id="price" placeholder="قیمت پیشنهادی">
+<button onclick="sellPlayer()">قرار دادن بازیکن در فهرست فروش</button>
+<h3>بازیکنان برای فروش</h3>
+${data.players.filter(p=>p.forSale&&p.club!==me()).map(p=>`<p>${p.name} | باشگاه: ${data.clubs[p.club].name} | قیمت: ${p.price} <button onclick="request('خرید بازیکن',p.club,'درخواست خرید '+p.name)">درخواست خرید</button></p>`).join('')}
+`);
+if(id==='academy')html=box('آکادمی باشگاه',`
+<p>سطح آکادمی: ${c.academy}</p>
+<button onclick="upgradeAcademy()">ارتقای آکادمی</button>
+<p>پرورش بازیکنان، جذب استعدادها و انتقال بازیکنان به تیم اصلی.</p>`);
+if(id==='coach')html=box('مربی و ورزشگاه',`
+<h3>مربی</h3><input id="coach" placeholder="نام مربی" value="${c.coach}">
+<input id="style" placeholder="سبک مربیگری">
+<h3>ورزشگاه</h3><input id="stadium" placeholder="نام ورزشگاه" value="${c.stadium}">
+<input id="capacity" type="number" placeholder="ظرفیت" value="${c.capacity}">
+<button onclick="saveCoach()">ذخیره مشخصات</button>`);
+if(id==='requests')html=box('مرکز ارتباطات باشگاه‌ها',`
+<select id="target">${Object.keys(data.clubs).filter(u=>u!==me()).map(u=>`<option value="${u}">${data.clubs[u].name}</option>`).join('')}</select>
+<select id="kind"><option>بازی دوستانه</option><option>قرض گرفتن بازیکن</option><option>درخواست انتقال بازیکن</option><option>دعوت به جام</option><option>همکاری باشگاه‌ها</option></select>
+<textarea id="details" placeholder="شرایط و توضیحات"></textarea>
+<button onclick="sendRequest()">ارسال درخواست</button>
+<h3>درخواست‌ها</h3>
+${data.requests.filter(r=>r.from===me()||r.to===me()).map(r=>`<section><b>${r.kind}</b><p>${data.clubs[r.from]?.name} ← ${data.clubs[r.to]?.name}</p><p>${r.details}</p><p>وضعیت: ${r.status}</p>${r.to===me()&&r.status==='در انتظار'?`<button onclick="answer('${r.id}',true)">قبول</button> <button onclick="answer('${r.id}',false)">رد</button>`:''}</section>`).join('')}`);
+if(id==='cups')html=box('جام‌ها',`
+<h3>ساخت جام اختصاصی</h3><input id="cupname" placeholder="نام جام"><input id="cupcount" type="number" placeholder="تعداد تیم‌ها"><textarea id="cupdesc" placeholder="قوانین جام"></textarea><button onclick="createCup()">ساخت جام</button>
+<h3>جام‌های موجود</h3>${data.cups.map(c=>`<p>${c.name} | برگزارکننده: ${data.clubs[c.owner].name} | ${c.count} تیم</p>`).join('')}
+<h3>جام حذفی سراسری</h3><p>مدیریت و برگزاری توسط مالک بازی.</p>`);
+if(id==='alliances')html=box('اتحادها',`
+<input id="allname" placeholder="نام اتحاد"><button onclick="createAlliance()">ساخت اتحاد</button>
+${data.alliances.map(a=>`<p>${a.name} | سازنده: ${a.owner} | اعضا: ${a.members.length}/۳۰</p>`).join('')}`);
+if(id==='national')html=box('تیم ملی',owner()?'<p>مدیریت تیم ملی فقط با مالک است.</p><input id="natnews" placeholder="خبر تیم ملی"><button onclick="postNational()">انتشار خبر</button>':'<p>مشاهده اخبار تیم ملی. مدیریت فقط با مالک.</p>');
+if(id==='news')html=box('اخبار و اطلاعیه‌ها',`
+${data.news.map(n=>`<p>${n.text}</p>`).join('')}
+<p><a href="https://t.me/morabi_mahboob" target="_blank">کانال تلگرام مربی محبوب</a></p>
+<p><a href="https://rubika.ir/morabi_mahboob" target="_blank">کانال روبیکا مربی محبوب</a></p>`);
+if(id==='owner')html=owner()?box('پنل مالک',`
+<p>مدیریت بازی، جام حذفی، اخبار، تیم ملی و باشگاه‌ها.</p>
+<input id="announcement" placeholder="اطلاعیه عمومی"><button onclick="publish()">انتشار اطلاعیه</button>
+<h3>باشگاه‌ها</h3>${Object.keys(data.clubs).map(u=>`<p>${data.clubs[u].name} (${u})</p>`).join('')}`):box('دسترسی غیرمجاز','فقط مالک بازی.');
+document.getElementById('content').innerHTML=html;
 }
-function train(){
-let u=me();if(u.money<50000)return alert("بودجه کافی نیست.");
-u.money-=50000;u.players.push(["بازیکن جوان","جوان",700]);
-save();refresh();academyResult.textContent="بازیکن جدید به باشگاه اضافه شد.";
+function addPlayer(){
+let name=pname.value,age=+document.getElementById('age').value,power=+document.getElementById('power').value;
+if(!name||age<17||power<1)return alert('نام، سن حداقل ۱۷ و قدرت را وارد کن');
+data.players.push({id:Date.now(),name,age,power,position:position.value,club:me(),played:0,goals:0,assists:0,forSale:false});save();show('players');
 }
-function simulate(){
-let u=me(),op=db.users.find(x=>x.name!==current);
-if(!op)return alert("برای مسابقه آزمایشی به باشگاه دیگری نیاز است.");
-let a=Math.max(0,Math.floor(Math.random()*4+power(u)/power(op)-1));
-let b=Math.floor(Math.random()*4);
-let r=u.club+" "+a+" - "+b+" "+op.club;
-if(a>b)u.points+=3;else if(a===b)u.points++;
-db.history.unshift(r);save();result.textContent=r;refresh();
+function sellPlayer(){
+let p=data.players.find(p=>p.id==sellPlayerId());if(!p||!price.value)return alert('بازیکن و قیمت را انتخاب کن');
+p.forSale=true;p.price=price.value;save();show('transfer');
 }
-function addNews(){
-if(current!=="MAHDI_ADMIN")return alert("دسترسی مالک لازم است.");
-let n=newsInput.value.trim();if(!n)return;
-db.news.unshift(n);newsInput.value="";save();refresh();alert("خبر ثبت شد.");
-}
+function sellPlayerId(){return document.getElementById('sellPlayer').value}
+function saveCoach(){let c=data.clubs[me()];c.coach=coach.value+' - '+style.value;c.stadium=stadium.value;c.capacity=+capacity.value;save();show('coach')}
+function upgradeAcademy(){data.clubs[me()].academy++;save();show('academy')}
+function request(kind,to,details){data.requests.push({id:String(Date.now()),from:me(),to,kind,details,status:'در انتظار'});save();show('requests')}
+function sendRequest(){if(!target.value)return alert('باشگاه دیگری ثبت‌نام نکرده است');request(kind.value,target.value,details.value)}
+function answer(id,yes){let r=data.requests.find(x=>x.id===id);r.status=yes?'پذیرفته شد':'رد شد';save();show('requests')}
+function createCup(){if(!cupname.value||+cupcount.value<2)return alert('اطلاعات جام را کامل کن');data.cups.push({name:cupname.value,count:cupcount.value,desc:cupdesc.value,owner:me()});save();show('cups')}
+function createAlliance(){if(!allname.value)return;data.alliances.push({name:allname.value,owner:me(),members:[me()]});save();show('alliances')}
+function postNational(){if(!owner())return;data.news.push({text:natnews.value});save();show('national')}
+function publish(){if(!owner())return;data.news.push({text:announcement.value});save();show('owner')}
+if(data.current&&data.users[data.current])start();
 </script>
 </body>
 </html>
