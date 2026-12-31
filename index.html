@@ -3,353 +3,407 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مربی محبوب</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مربی محبوب | مدیریت فوتبال</title>
 <style>
+:root {
+  --orange:#f47721;
+  --orange-dark:#dc5d0d;
+  --light:#fff4eb;
+  --bg:#f5f6f8;
+  --white:#fff;
+  --text:#252525;
+  --muted:#777;
+  --border:#eee0d5;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:#eee;font-family:Tahoma;line-height:1.9}
-header{background:#151515;border-bottom:2px solid #c9a342;padding:15px;display:flex;justify-content:space-between;align-items:center}
-h1,h2,h3{color:#e5bd58}
-button{background:#d7ae4b;color:#111;border:0;border-radius:7px;padding:9px 14px;margin:4px;cursor:pointer;font-weight:bold}
-input,select{background:#222;color:white;border:1px solid #555;border-radius:6px;padding:10px;margin:5px;width:95%}
-nav{background:#151515;padding:10px;display:flex;flex-wrap:wrap;gap:5px}
-nav button{background:#292929;color:#e5bd58}
-main{padding:18px;max-width:1200px;margin:auto}
-.card{background:#181818;border:1px solid #393939;border-radius:12px;padding:16px;margin:12px 0}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Tahoma,Arial,sans-serif;
+}
+header{
+  background:white;border-bottom:3px solid var(--orange);
+  padding:15px 5%;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.logo{font-size:23px;font-weight:bold;color:var(--orange)}
+.logo span{color:#222}
+.header-info{font-size:12px;color:#666}
+.container{max-width:1150px;margin:22px auto;padding:0 14px}
+nav{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;
+}
+button,.navbtn{
+  border:0;border-radius:9px;padding:11px 15px;
+  cursor:pointer;font-family:inherit;font-size:13px;
+}
+.navbtn{background:white;color:#333;border:1px solid var(--border)}
+.navbtn.active,.primary{background:var(--orange);color:white}
+button:hover{filter:brightness(.96)}
+.card{
+  background:white;border:1px solid var(--border);
+  border-radius:14px;padding:18px;margin-bottom:15px;
+  box-shadow:0 3px 12px #00000008;
+}
+h2{font-size:19px;margin:0 0 15px;color:#333}
+h3{font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.stat{font-size:23px;color:#e5bd58}
-table{width:100%;border-collapse:collapse}
-td,th{padding:9px;border-bottom:1px solid #444;text-align:right}
-th{color:#e5bd58}
-.hidden{display:none}
-.small{font-size:12px;color:#aaa}
-.gold{color:#e5bd58}
-.logo{width:85px;height:85px;object-fit:contain;background:#333;border-radius:10px}
-.kit{display:inline-block;width:60px;height:75px;border:3px solid white;border-radius:15px 15px 5px 5px;margin:8px}
-a{color:#e5bd58}
+.stat{
+  background:var(--light);border:1px solid #ffdfc8;
+  padding:16px;border-radius:12px;
+}
+.stat strong{display:block;font-size:21px;color:var(--orange);margin-top:8px}
+input,select,textarea{
+  width:100%;padding:11px;margin:6px 0 12px;
+  border:1px solid #ddd;border-radius:8px;
+  font-family:inherit;background:white;
+}
+label{font-size:13px;color:#555}
+.primary{font-weight:bold}
+.secondary{background:#fff0e5;color:#bd510c}
+.danger{background:#ffe9e9;color:#b42318}
+.hidden{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:11px 7px;border-bottom:1px solid #eee;text-align:center}
+th{background:var(--light);color:#a94c12}
+.notice{background:#fff5e9;border-right:4px solid var(--orange);padding:12px;border-radius:8px;font-size:13px;line-height:2}
+.small{font-size:12px;color:var(--muted)}
+.player{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #eee;padding:12px 0}
+footer{text-align:center;padding:25px;color:#888;font-size:12px}
+a{color:var(--orange)}
+@media(max-width:600px){
+ header{padding:12px}
+ .logo{font-size:19px}
+ .container{padding:0 9px}
+ table{font-size:11px}
+ th,td{padding:8px 3px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div><h2>★ مربی محبوب</h2><small>بازی مدیریت فوتبال</small></div>
-<div id="account"></div>
+  <div class="logo">⚽ مربی <span>محبوب</span></div>
+  <div class="header-info" id="headerUser">بازی مدیریت فوتبال</div>
 </header>
 
-<section id="login" style="max-width:450px;margin:40px auto;padding:15px">
-<div class="card">
-<h2>ورود به بازی</h2>
-<input id="username" placeholder="نام کاربری">
-<input id="password" type="password" placeholder="رمز عبور">
-<input id="clubname" placeholder="نام باشگاه هنگام ثبت نام" value="فجر بیدخت گناباد">
-<button onclick="register()">ساخت حساب</button>
-<button onclick="login()">ورود</button>
-<p class="small">نام کاربری مدیر اصلی: MAHDI_ADMIN</p>
-</div>
+<div class="container">
+
+<section id="auth">
+  <div class="card">
+    <h2>ورود به مربی محبوب</h2>
+    <div class="notice">برای شروع، حساب خودت را بساز یا وارد حساب قبلی شو.</div>
+    <label>نام کاربری</label>
+    <input id="username" placeholder="نام کاربری">
+    <label>رمز عبور</label>
+    <input id="password" type="password" placeholder="رمز عبور">
+    <label>نام باشگاه</label>
+    <input id="clubname" value="فجر بیدخت گناباد">
+    <button class="primary" onclick="register()">ساخت حساب</button>
+    <button class="secondary" onclick="login()">ورود</button>
+  </div>
 </section>
 
-<div id="game" class="hidden">
-<nav id="menu"></nav>
-<main id="page"></main>
+<section id="game" class="hidden">
+<nav id="navigation">
+  <button class="navbtn active" onclick="showPage('home',this)">خانه</button>
+  <button class="navbtn" onclick="showPage('club',this)">باشگاه من</button>
+  <button class="navbtn" onclick="showPage('players',this)">بازیکنان</button>
+  <button class="navbtn" onclick="showPage('league',this)">لیگ‌ها</button>
+  <button class="navbtn" onclick="showPage('transfers',this)">نقل‌وانتقالات</button>
+  <button class="navbtn" onclick="showPage('alliance',this)">اتحادها</button>
+  <button class="navbtn" onclick="showPage('honors',this)">افتخارات</button>
+  <button class="navbtn" onclick="showPage('news',this)">اخبار</button>
+  <button class="navbtn" onclick="showPage('admin',this)">مدیریت</button>
+  <button class="navbtn" onclick="logout()">خروج</button>
+</nav>
+
+<div id="home" class="page">
+  <div class="card">
+    <h2>داشبورد مربی</h2>
+    <p id="welcome"></p>
+    <div class="grid">
+      <div class="stat">موجودی پول<strong id="money">0</strong></div>
+      <div class="stat">الماس<strong id="diamonds">0</strong></div>
+      <div class="stat">امتیاز لیگ<strong id="points">0</strong></div>
+      <div class="stat">قدرت تیم<strong id="power">0</strong></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>برنامه مسابقات</h2>
+    <p>مسابقات رسمی در ساعت‌های ۱۴:۰۰ و ۱۹:۰۰ برگزار می‌شوند.</p>
+    <p class="small">این نسخه هنوز سرور مسابقات و زمان‌بندی واقعی ندارد.</p>
+    <button class="primary" onclick="playDemo()">اجرای مسابقه آزمایشی</button>
+  </div>
 </div>
 
-<script>
-const KEY="morabi_mahboob_v5";
-let db=JSON.parse(localStorage.getItem(KEY)||'{"users":{},"alliances":{},"offers":[],"friendlies":[],"news":[],"matches":[]}');
-let me=null;
-const $=id=>document.getElementById(id);
-const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
-const U=()=>db.users[me];
-const fmt=n=>Number(n||0).toLocaleString("fa-IR");
-const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const prices={2:1000000,3:10000000,4:100000000,5:1000000000};
-const rates={1:.5,2:1,3:1.5,4:2,5:3};
+<div id="club" class="page hidden">
+  <div class="card">
+    <h2>باشگاه من</h2>
+    <label>نام باشگاه</label>
+    <input id="editClub">
+    <label>نشان باشگاه</label>
+    <input type="file" id="logoFile" accept="image/*" onchange="uploadLogo(event)">
+    <img id="clubLogo" style="width:90px;max-height:90px;object-fit:contain">
+    <label>رنگ لباس اول</label>
+    <input type="color" id="kit1" value="#f47721">
+    <label>رنگ لباس دوم</label>
+    <input type="color" id="kit2" value="#ffffff">
+    <button class="primary" onclick="saveClub()">ذخیره باشگاه</button>
+  </div>
+  <div class="card">
+    <h2>امکانات باشگاه</h2>
+    <p>سطح مرکز تمرین: <b id="trainingLevel"></b></p>
+    <button class="primary" onclick="upgradeTraining()">ارتقای مرکز تمرین</button>
+    <p>سطح ورزشگاه: <b id="stadiumLevel"></b></p>
+    <button class="secondary" onclick="upgradeStadium()">ارتقای ورزشگاه</button>
+  </div>
+  <div class="card">
+    <h2>خرید مربی</h2>
+    <select id="coachChoice">
+      <option value="100000">مربی ایرانی - قیمت ۱۰۰٬۰۰۰</option>
+      <option value="250000">مربی اروپایی - قیمت ۲۵۰٬۰۰۰</option>
+      <option value="500000">مربی حرفه‌ای - قیمت ۵۰۰٬۰۰۰</option>
+    </select>
+    <button class="primary" onclick="buyCoach()">خرید مربی</button>
+    <p id="coachInfo"></p>
+  </div>
+</div>
 
+<div id="players" class="page hidden">
+  <div class="card">
+    <h2>بازیکنان باشگاه</h2>
+    <div id="playerList"></div>
+  </div>
+  <div class="card">
+    <h2>افزودن بازیکن آزمایشی</h2>
+    <label>نام بازیکن</label><input id="newPlayerName">
+    <label>پست</label>
+    <select id="newPlayerPosition">
+      <option>دروازه‌بان</option><option>مدافع</option>
+      <option>هافبک</option><option>مهاجم</option>
+    </select>
+    <label>قدرت بازیکن</label><input id="newPlayerPower" type="number" value="100">
+    <button class="primary" onclick="addPlayer()">افزودن بازیکن</button>
+    <p class="small">قیمت پایه بازیکن برابر قدرت به توان دو تقسیم بر ۱۰ است.</p>
+  </div>
+</div>
+
+<div id="league" class="page hidden">
+  <div class="card">
+    <h2>لیگ برتر</h2>
+    <div class="notice">در نسخه کامل، لیگ‌ها با ۸ تیم، صعود و سقوط خودکار خواهند داشت.</div>
+    <table>
+      <thead><tr><th>رتبه</th><th>باشگاه</th><th>بازی</th><th>امتیاز</th></tr></thead>
+      <tbody id="leagueTable"></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>مسابقات آسیایی</h2>
+    <p>الهلال، النصر، الاتحاد، السد، العین، اوراوا ردز، کاوازاکی، اولسان</p>
+    <p>پرسپولیس، استقلال، سپاهان، تراکتور، فولاد</p>
+  </div>
+  <div class="card">
+    <h2>جام حذفی</h2>
+    <p>بخش جام حذفی در این نسخه نمایشی است.</p>
+  </div>
+</div>
+
+<div id="transfers" class="page hidden">
+  <div class="card">
+    <h2>بازار نقل‌وانتقالات</h2>
+    <p>قیمت پایه بازیکن = قدرت × قدرت ÷ ۱۰</p>
+    <div id="marketList"></div>
+  </div>
+  <div class="card">
+    <h2>ثبت پیشنهاد خرید</h2>
+    <label>نام بازیکن</label><input id="offerPlayer">
+    <label>نام باشگاه فروشنده</label><input id="offerSeller">
+    <label>مبلغ پیشنهادی</label><input id="offerAmount" type="number">
+    <button class="primary" onclick="makeOffer()">ثبت پیشنهاد</button>
+    <div id="offers"></div>
+  </div>
+</div>
+
+<div id="alliance" class="page hidden">
+  <div class="card">
+    <h2>اتحادها</h2>
+    <p>ساخت اتحاد هزینه دارد: ۲۰۰ الماس</p>
+    <label>نام اتحاد</label><input id="allianceName">
+    <button class="primary" onclick="createAlliance()">ساخت اتحاد</button>
+    <div id="allianceList"></div>
+  </div>
+  <div class="card">
+    <h2>مرکز تمرین اتحاد</h2>
+    <p>سطح مرکز تمرین اتحاد: <b id="allianceLevel">۱</b></p>
+    <button class="secondary" onclick="upgradeAlliance()">ارتقای مرکز تمرین اتحاد</button>
+    <p class="small">ارتقاها و تمرین گروهی در این نسخه به‌صورت محلی ذخیره می‌شوند.</p>
+  </div>
+</div>
+
+<div id="honors" class="page hidden">
+  <div class="card">
+    <h2>افتخارات باشگاه</h2>
+    <p>ستاره‌های لیگ برتر: هر ۱۰ قهرمانی، یک ستاره</p>
+    <p>قهرمانی لیگ قهرمانان آسیا: یک ستاره</p>
+    <p>قهرمانی جام حذفی: یک ستاره</p>
+    <h3 id="stars">ستاره‌ها: ۰</h3>
+    <button class="secondary" onclick="addHonor()">ثبت افتخار آزمایشی</button>
+  </div>
+</div>
+
+<div id="news" class="page hidden">
+  <div class="card">
+    <h2>اخبار مربی محبوب</h2>
+    <div id="newsList"></div>
+    <p>کانال تلگرام: <a href="https://t.me/morabi_mahbob" target="_blank">مربی محبوب</a></p>
+    <p>کانال روبیکا: <a href="https://rubika.ir/morabi_mahbob" target="_blank">مربی محبوب</a></p>
+  </div>
+</div>
+
+<div id="admin" class="page hidden">
+  <div class="card">
+    <h2>پنل مدیریت</h2>
+    <p class="notice">این پنل نمایشی است. نام کاربری مدیر به‌تنهایی امنیت واقعی ایجاد نمی‌کند.</p>
+    <div id="adminContent"></div>
+  </div>
+</div>
+</section>
+</div>
+
+<footer>مربی محبوب | نسخه آزمایشی مدیریت فوتبال</footer>
+
+<script>
+const KEY="morabi_mahboob_demo_v2";
+let db=JSON.parse(localStorage.getItem(KEY)||'{"users":{},"offers":[],"news":[]}');
+let current=null;
+
+function save(){localStorage.setItem(KEY,JSON.stringify(db));refresh()}
+function user(){return current?db.users[current]:null}
+function fmt(n){return Number(n||0).toLocaleString("fa-IR")}
 function register(){
- let n=$("username").value.trim(),p=$("password").value,c=$("clubname").value.trim();
- if(!n||!p||!c)return alert("اطلاعات را کامل کن");
- if(db.users[n])return alert("این نام کاربری قبلاً ساخته شده");
- db.users[n]={
- pass:p,club:c,money:1000000,diamonds:100,power:100,
- wins:0,stars:0,points:0,coach:null,stadium:0,
- training:1,trainingActive:false,alliance:null,
- logo:"",kit1:"#b71c1c",kit2:"#eeeeee",
- players:[{name:"بازیکن نمونه",pos:"هافبک",power:100}],
- honors:[]
- };
- save();me=n;start();
+ let name=username.value.trim(),pass=password.value,club=clubname.value.trim();
+ if(!name||!pass||!club)return alert("همه قسمت‌ها را کامل کن.");
+ if(db.users[name])return alert("این نام کاربری قبلاً ثبت شده است.");
+ db.users[name]={password:pass,club,money:1000000,diamonds:100,points:0,wins:0,stars:0,training:1,stadium:1,allianceLevel:1,players:[],offers:[],logo:"",kit1:"#f47721",kit2:"#ffffff",coach:"ندارد"};
+ current=name;save();enter();
 }
 function login(){
- let n=$("username").value.trim(),p=$("password").value;
- if(!db.users[n]||db.users[n].pass!==p)return alert("نام کاربری یا رمز اشتباه است");
- me=n;start();
+ let name=username.value.trim(),pass=password.value;
+ if(!db.users[name]||db.users[name].password!==pass)return alert("نام کاربری یا رمز عبور اشتباه است.");
+ current=name;enter();
 }
-function start(){
- $("login").classList.add("hidden");
- $("game").classList.remove("hidden");
- $("account").textContent=me+" | "+U().club;
- menu();show("خانه");
+function enter(){
+ auth.classList.add("hidden");game.classList.remove("hidden");
+ refresh();
 }
-function menu(){
- let a=["خانه","باشگاه من","خرید مربی","ورزشگاه","باشگاه تمرینی","اتحادها","آکادمی اتحاد","بازیکنان","لیگ و مسابقات","نقل و انتقالات","افتخارات","اخبار","مدیریت"];
- $("menu").innerHTML=a.map(x=>`<button onclick="show('${x}')">${x}</button>`).join("")+'<button onclick="location.reload()">خروج</button>';
+function logout(){current=null;game.classList.add("hidden");auth.classList.remove("hidden")}
+function refresh(){
+ if(!user())return;
+ let u=user();
+ headerUser.textContent="مربی: "+current;
+ welcome.textContent="به باشگاه "+u.club+" خوش آمدی.";
+ money.textContent=fmt(u.money);diamonds.textContent=fmt(u.diamonds);
+ points.textContent=fmt(u.points);
+ power.textContent=fmt(u.players.reduce((a,p)=>a+p.power,0));
+ editClub.value=u.club;
+ trainingLevel.textContent=u.training;
+ stadiumLevel.textContent=u.stadium;
+ allianceLevel.textContent=u.allianceLevel;
+ stars.textContent="ستاره‌ها: "+fmt(u.stars);
+ coachInfo.textContent="مربی فعلی: "+u.coach;
+ clubLogo.src=u.logo||"";
+ playerList.innerHTML=u.players.map((p,i)=>`<div class="player"><span>${p.name} | ${p.position} | قدرت ${fmt(p.power)}</span><span>${fmt(price(p.power))} سکه</span></div>`).join("")||"هنوز بازیکنی ثبت نکرده‌ای.";
+ marketList.innerHTML=Object.entries(db.users).flatMap(([owner,x])=>x.players.map(p=>`<div class="player"><span>${p.name} - ${x.club} - قدرت ${p.power}</span><span>${fmt(price(p.power))}</span></div>`)).join("")||"بازیکنی در بازار نیست.";
+ leagueTable.innerHTML=Object.entries(db.users).sort((a,b)=>b[1].points-a[1].points).map(([n,x],i)=>`<tr><td>${i+1}</td><td>${x.club}</td><td>${x.wins}</td><td>${x.points}</td></tr>`).join("");
+ allianceList.innerHTML=Object.entries(db.users).filter(([n,x])=>x.alliance).map(([n,x])=>`<p>${x.alliance} - بنیان‌گذار: ${n}</p>`).join("")||"هنوز اتحادی ساخته نشده است.";
+ offers.innerHTML=db.offers.map((o,i)=>`<div class="player"><span>${o.player} | ${o.seller} | ${fmt(o.amount)}</span>${o.seller===current?`<button class="primary" onclick="acceptOffer(${i})">قبول</button><button class="danger" onclick="rejectOffer(${i})">رد</button>`:"در انتظار پاسخ"}</div>`).join("");
+ newsList.innerHTML=db.news.map(x=>`<p class="notice">${x}</p>`).join("")||"هنوز خبری منتشر نشده است.";
+ adminContent.innerHTML=current==="MAHDI_ADMIN"?`<p>مدیر آزمایشی وارد شده است.</p><label>متن خبر</label><textarea id="adminNews"></textarea><button class="primary" onclick="publishNews()">انتشار خبر</button>`:"این بخش مخصوص مدیر است.";
 }
-function show(p){
- let u=U(),h="";
- if(p==="خانه"){
- h=`<h2>داشبورد باشگاه</h2><div class="grid">
- <div class="card">پول<div class="stat">${fmt(u.money)}</div></div>
- <div class="card">الماس<div class="stat">${fmt(u.diamonds)}</div></div>
- <div class="card">قدرت تیم<div class="stat">${fmt(u.power)}</div></div>
- <div class="card">ستاره‌ها<div class="stat">${u.stars} ★</div></div>
- </div><div class="card"><h3>زمان مسابقات رسمی</h3>۱۴:۰۰ و ۱۹:۰۰ به وقت ایران</div>`;
- }
- if(p==="باشگاه من"){
- h=`<h2>باشگاه من</h2><div class="card">
- <h3>${safe(u.club)}</h3>
- <img class="logo" src="${u.logo}" onerror="this.style.display='none'">
- <p>بارگذاری لوگوی باشگاه</p>
- <input type="file" accept="image/*" onchange="uploadLogo(event)">
- <h3>کیت باشگاه</h3>
- <p>کیت اول <span class="kit" style="background:${u.kit1}"></span></p>
- <input type="color" value="${u.kit1}" onchange="kit(1,this.value)">
- <p>کیت دوم <span class="kit" style="background:${u.kit2}"></span></p>
- <input type="color" value="${u.kit2}" onchange="kit(2,this.value)">
- </div>`;
- }
- if(p==="خرید مربی"){
- let coaches=[
- ["کارلو آنچلوتی","ایتالیا",95,800000],
- ["پپ گواردیولا","اسپانیا",98,1200000],
- ["ژوزه مورینیو","پرتغال",93,750000],
- ["مربی ایرانی","ایران",80,350000],
- ["مربی جوان","ایران",70,200000]
- ];
- h=`<h2>بازار مربیان</h2><div class="card">مربی فعلی: ${safe(u.coach||"نداری")}</div><div class="grid">`+
- coaches.map((c,i)=>`<div class="card"><h3>${c[0]}</h3>ملیت: ${c[1]}<br>امتیاز فنی: ${c[2]}<br>قدرت تاکتیکی: ${c[2]}<br>حقوق هفتگی: ${fmt(c[3]/10)}<br>قیمت خرید: ${fmt(c[3])}<br><button onclick="buyCoach(${i})">خرید مربی</button></div>`).join("")+"</div>";
- }
- if(p==="ورزشگاه"){
- let costs=[0,1000000,2000000,4000000,7000000,10000000];
- h=`<h2>ورزشگاه</h2><div class="card">سطح فعلی: ${u.stadium}<br>`;
- for(let i=1;i<=5;i++)h+=`<p>سطح ${i} - هزینه ${fmt(costs[i])} پول <button onclick="stadium(${i})">ساخت یا ارتقا</button></p>`;
- h+="</div>";
- }
- if(p==="باشگاه تمرینی"){
- h=`<h2>باشگاه تمرینی</h2><div class="card">
- <h3>سطح فعلی: ${u.training} از ۵</h3>
- <p>افزایش قدرت هر تمرین: ${rates[u.training]} درصد</p>
- <p>سطح ۱ رایگان است.</p>`;
- for(let i=2;i<=5;i++)h+=`<p>ارتقا به سطح ${i}: ${fmt(prices[i])} پول <button onclick="upgradeTraining(${i})">ارتقا</button></p>`;
- h+=`<button onclick="toggleTraining()">فعال یا غیرفعال کردن تمرین</button>
- <button onclick="train()">انجام تمرین</button></div>`;
- }
- if(p==="اتحادها")h=alliancePage();
- if(p==="آکادمی اتحاد")h=academyPage();
- if(p==="بازیکنان")h=playersPage();
- if(p==="لیگ و مسابقات")h=gamesPage();
- if(p==="نقل و انتقالات")h=transferPage();
- if(p==="افتخارات")h=honorsPage();
- if(p==="اخبار")h=newsPage();
- if(p==="مدیریت")h=adminPage();
- $("page").innerHTML=h;
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll(".navbtn").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");refresh();
 }
-function buyCoach(i){
- let c=[["کارلو آنچلوتی",800000],["پپ گواردیولا",1200000],["ژوزه مورینیو",750000],["مربی ایرانی",350000],["مربی جوان",200000]][i];
- if(U().money<c[1])return alert("پول کافی نیست");
- U().money-=c[1];U().coach=c[0];save();show("خرید مربی");
+function price(p){return Math.round(p*p/10)}
+function addPlayer(){
+ let n=newPlayerName.value.trim(),p=Number(newPlayerPower.value);
+ if(!n||p<=0)return alert("اطلاعات بازیکن را درست وارد کن.");
+ user().players.push({name:n,position:newPlayerPosition.value,power:p});
+ save();newPlayerName.value="";
 }
-function stadium(l){
- let costs=[0,1000000,2000000,4000000,7000000,10000000],u=U();
- if(l!==u.stadium+1)return alert("ابتدا سطح قبلی را بساز");
- if(u.money<costs[l])return alert("پول کافی نیست");
- u.money-=costs[l];u.stadium=l;save();show("ورزشگاه");
-}
-function upgradeTraining(l){
- let u=U();if(l!==u.training+1)return alert("ابتدا سطح قبلی را ارتقا بده");
- if(u.money<prices[l])return alert("پول کافی نیست");
- u.money-=prices[l];u.training=l;save();show("باشگاه تمرینی");
-}
-function toggleTraining(){U().trainingActive=!U().trainingActive;save();show("باشگاه تمرینی")}
-function train(){
- let u=U();if(!u.trainingActive)return alert("ابتدا تمرین را فعال کن");
- u.players.forEach(p=>p.power=Math.round(p.power*(1+rates[u.training]/100)*100)/100);
- u.power=Math.round(u.power*(1+rates[u.training]/100)*100)/100;
- save();show("باشگاه تمرینی");alert("تمرین انجام شد");
+function saveClub(){
+ let u=user();u.club=editClub.value.trim()||u.club;
+ u.kit1=kit1.value;u.kit2=kit2.value;save();
 }
 function uploadLogo(e){
  let f=e.target.files[0];if(!f)return;
- let r=new FileReader();r.onload=()=>{U().logo=r.result;save();show("باشگاه من")};r.readAsDataURL(f);
+ if(f.size>500000) return alert("حجم تصویر باید کمتر از ۵۰۰ کیلوبایت باشد.");
+ let r=new FileReader();r.onload=()=>{user().logo=r.result;save()};r.readAsDataURL(f);
 }
-function kit(n,v){U()[n===1?"kit1":"kit2"]=v;save();show("باشگاه من")}
-function alliancePage(){
- let u=U(),a=u.alliance?db.alliances[u.alliance]:null;
- if(!a)return `<h2>اتحادها</h2><div class="card"><h3>ساخت اتحاد</h3>هزینه: ۲۰۰ الماس<input id="aname" placeholder="نام اتحاد"><button onclick="createAlliance()">ساخت اتحاد</button></div>`+allianceTables();
- return `<h2>اتحاد ${safe(a.name)}</h2><div class="card">
- سطح اتحاد: ${a.level} از ۴<br>مؤسس: ${safe(a.founder)}<br>اعضا: ${a.members.length}
- <p>هزینه ارتقای بعدی: ${[0,400,500,600][a.level]} الماس</p>
- <button onclick="upgradeAlliance()">ارتقای اتحاد</button>
- <h3>مدیریت اتحاد</h3>
- <input id="deputy" placeholder="نام کاربری معاون" value="${safe(a.deputy||"")}">
- <input id="assistant" placeholder="نام کاربری دستیار" value="${safe(a.assistant||"")}">
- <button onclick="roles()">ثبت معاون و دستیار</button>
- <h3>باشگاه تمرینی اتحاد</h3>
- <p>سطح: ${a.training}</p>
- <button onclick="allianceActive()">فعال یا غیرفعال کردن تمرین</button>
- <button onclick="allianceTrain()">تمرین اعضای اتحاد</button>
- </div>`+allianceTables();
+function upgradeTraining(){
+ let u=user(),cost=[0,1000000,10000000,100000000,1000000000];
+ if(u.training>=5)return alert("مرکز تمرین در بالاترین سطح است.");
+ let c=cost[u.training];
+ if(u.money<c)return alert("پول کافی نداری.");
+ u.money-=c;u.training++;save();
 }
+function upgradeStadium(){
+ let u=user(),c=u.stadium*500000;
+ if(u.money<c)return alert("پول کافی نداری.");
+ u.money-=c;u.stadium++;save();
+}
+function buyCoach(){
+ let u=user(),c=Number(coachChoice.value);
+ if(u.money<c)return alert("پول کافی نداری.");
+ u.money-=c;u.coach=coachChoice.options[coachChoice.selectedIndex].text;save();
+}
+function playDemo(){
+ let u=user();u.wins++;u.points+=3;
+ alert("مسابقه آزمایشی ثبت شد. ۳ امتیاز اضافه شد.");
+ save();
+}
+function makeOffer(){
+ let player=offerPlayer.value.trim(),seller=offerSeller.value.trim(),amount=Number(offerAmount.value);
+ if(!player||!seller||amount<=0)return alert("اطلاعات پیشنهاد کامل نیست.");
+ if(!db.users[seller])return alert("نام کاربری فروشنده پیدا نشد.");
+ db.offers.push({buyer:current,seller,player,amount});
+ save();alert("پیشنهاد ثبت شد.");
+}
+function acceptOffer(i){
+ let o=db.offers[i],buyer=db.users[o.buyer],seller=db.users[o.seller];
+ if(!buyer||!seller)return alert("حساب پیدا نشد.");
+ let index=seller.players.findIndex(p=>p.name===o.player);
+ if(index<0)return alert("بازیکن در باشگاه فروشنده پیدا نشد.");
+ if(buyer.money<o.amount)return alert("خریدار پول کافی ندارد.");
+ buyer.money-=o.amount;seller.money+=o.amount;
+ buyer.players.push(seller.players.splice(index,1)[0]);
+ db.offers.splice(i,1);save();alert("انتقال در نسخه آزمایشی انجام شد.");
+}
+function rejectOffer(i){db.offers.splice(i,1);save()}
 function createAlliance(){
- let u=U(),n=$("aname").value.trim();
- if(!n)return alert("نام اتحاد را بنویس");
- if(u.alliance)return alert("از قبل عضو اتحاد هستی");
- if(u.diamonds<200)return alert("الماس کافی نیست");
- if(db.alliances[n])return alert("این نام قبلاً ثبت شده");
- u.diamonds-=200;u.alliance=n;
- db.alliances[n]={name:n,founder:me,members:[me],level:1,training:1,active:false,points:0,deputy:"",assistant:"",honors:[]};
- save();show("اتحادها");
-}
-function founder(){
- let a=U().alliance&&db.alliances[U().alliance];
- return a&&a.founder===me;
+ let u=user(),n=allianceName.value.trim();
+ if(!n)return alert("نام اتحاد را وارد کن.");
+ if(u.alliance)return alert("قبلاً عضو یک اتحاد هستی.");
+ if(u.diamonds<200)return alert("۲۰۰ الماس لازم است.");
+ u.diamonds-=200;u.alliance=n;save();
 }
 function upgradeAlliance(){
- if(!founder())return alert("فقط مؤسس اتحاد");
- let a=db.alliances[U().alliance],cost=[0,400,500,600][a.level];
- if(!cost)return alert("حداکثر سطح");
- if(U().diamonds<cost)return alert("الماس کافی نیست");
- U().diamonds-=cost;a.level++;save();show("اتحادها");
+ let u=user(),cost=[0,400,500,600];
+ if(!u.alliance)return alert("ابتدا اتحاد بساز.");
+ if(u.allianceLevel>=4)return alert("اتحاد در بالاترین سطح است.");
+ let c=cost[u.allianceLevel];
+ if(u.diamonds<c)return alert("الماس کافی نداری.");
+ u.diamonds-=c;u.allianceLevel++;save();
 }
-function roles(){
- if(!founder())return alert("فقط مؤسس اتحاد");
- let a=db.alliances[U().alliance];
- a.deputy=$("deputy").value.trim();a.assistant=$("assistant").value.trim();
- save();alert("نقش‌ها ثبت شد");
+function addHonor(){user().stars++;save()}
+function publishNews(){
+ if(current!=="MAHDI_ADMIN")return alert("دسترسی مدیر لازم است.");
+ let n=adminNews.value.trim();if(!n)return;
+ db.news.unshift(n);save();
 }
-function allianceActive(){
- if(!founder())return alert("فقط مؤسس اتحاد");
- let a=db.alliances[U().alliance];a.active=!a.active;save();show("اتحادها");
-}
-function allianceTrain(){
- let a=db.alliances[U().alliance];if(!a||!a.active)return alert("تمرین اتحاد فعال نیست");
- let rate=rates[a.training]/100;
- a.members.forEach(n=>{if(db.users[n])db.users[n].power=Math.round(db.users[n].power*(1+rate)*100)/100});
- save();alert("تمرین اتحاد انجام شد");
-}
-function allianceTables(){
- let a=Object.values(db.alliances);
- let sort=[...a].sort((x,y)=>y.points-x.points);
- return `<div class="card"><h3>بهترین اتحادها</h3>${sort.map(x=>safe(x.name)+" — "+x.points).join("<br>")||"اتحادی وجود ندارد"}</div>
- <div class="card"><h3>فعال‌ترین اتحادها</h3>${sort.map(x=>safe(x.name)+" — "+x.members.length+" عضو").join("<br>")}</div>
- <div class="card"><h3>لیگ بین اتحادها</h3>${sort.map(x=>safe(x.name)).join("<br>")}</div>`;
-}
-function academyPage(){
- let a=U().alliance&&db.alliances[U().alliance];
- if(!a)return "<h2>آکادمی اتحاد</h2><div class='card'>ابتدا عضو اتحاد شو.</div>";
- return `<h2>آکادمی اتحاد</h2><div class="card">
- <h3>ورزشگاه آکادمی</h3>سطح: ${a.academyLevel||1}
- <h3>مربی آکادمی</h3><input id="ac" value="${safe(a.academyCoach||"")}" placeholder="نام مربی">
- <h3>استعدادیاب</h3><input id="sc" value="${safe(a.scout||"")}" placeholder="نام استعدادیاب">
- <h3>دستیار</h3><input id="aa" value="${safe(a.academyAssistant||"")}" placeholder="نام دستیار">
- <button onclick="saveAcademy()">ذخیره مسئولان</button></div>`;
-}
-function saveAcademy(){
- if(!founder())return alert("فقط مؤسس اتحاد");
- let a=db.alliances[U().alliance];a.academyCoach=$("ac").value;a.scout=$("sc").value;a.academyAssistant=$("aa").value;save();alert("ذخیره شد");
-}
-function playersPage(){
- let u=U();
- return `<h2>بازیکنان باشگاه</h2><div class="card"><table>
- <tr><th>نام</th><th>پست</th><th>قدرت</th><th>قیمت پایه</th></tr>
- ${u.players.map(p=>`<tr><td>${safe(p.name)}</td><td>${safe(p.pos)}</td><td>${p.power}</td><td>${fmt(p.power*p.power/10)}</td></tr>`).join("")}
- </table><p class="small">فرمول قیمت: قدرت × قدرت ÷ ۱۰</p>
- <input id="pn" placeholder="نام بازیکن"><select id="pp"><option>دروازه‌بان</option><option>مدافع</option><option>هافبک</option><option>مهاجم</option></select>
- <input id="pw" type="number" placeholder="قدرت بازیکن"><button onclick="addPlayer()">افزودن بازیکن</button></div>`;
-}
-function addPlayer(){
- let n=$("pn").value.trim(),p=Number($("pw").value);
- if(!n||p<1)return alert("اطلاعات را کامل کن");
- U().players.push({name:n,pos:$("pp").value,power:p});save();show("بازیکنان");
-}
-const asia=["الهلال","النصر","الاتحاد","السد","العین","اوراوا رد دایموندز","کاوازاکی فرونتاله","اولسان هیوندای","پرسپولیس","استقلال","سپاهان","تراکتور","فولاد"];
-function gamesPage(){
- return `<h2>لیگ و مسابقات</h2><div class="card">
- <h3>مسابقات رسمی</h3>ساعت ۱۴ و ۱۹ به وقت ایران
- <p>دو تیم اول لیگ برتر به لیگ قهرمانان آسیا صعود می‌کنند.</p>
- <p>هر ۱۰ برد لیگ برتر یک ستاره؛ قهرمانی جام حذفی یک ستاره؛ قهرمانی آسیا یک ستاره.</p>
- <p>مسابقه شامل نیمه اول، بین دو نیمه، تغییر تاکتیک و تعویض و نیمه دوم است.</p>
- <button onclick="demoMatch()">بازی آزمایشی</button></div>
- <div class="card"><h3>تیم‌های سیستمی لیگ قهرمانان آسیا</h3>${asia.join("، ")}</div>
- <div class="card"><h3>بازی دوستانه</h3><input id="friend" placeholder="نام کاربری باشگاه حریف"><button onclick="friendly()">درخواست بازی دوستانه</button>
- ${db.friendlies.filter(x=>x.to===me||x.from===me).map(x=>`<p>${safe(x.from)} با ${safe(x.to)} - ${x.status} ${x.to===me&&x.status==="در انتظار"?`<button onclick="answerFriendly(${x.id},1)">قبول</button><button onclick="answerFriendly(${x.id},0)">رد</button>`:""}</p>`).join("")}
- </div>`;
-}
-function demoMatch(){
- let u=U();u.wins++;u.points+=3;if(u.wins%10===0)u.stars++;
- db.matches.push({club:u.club,result:"برد",date:new Date().toLocaleDateString("fa-IR")});
- save();alert("نتیجه آزمایشی ثبت شد");
-}
-function friendly(){
- let n=$("friend").value.trim();if(!db.users[n])return alert("حریف باید در همین مرورگر حساب داشته باشد");
- db.friendlies.push({id:Date.now(),from:me,to:n,status:"در انتظار"});save();show("لیگ و مسابقات");
-}
-function answerFriendly(id,yes){
- let f=db.friendlies.find(x=>x.id===id);if(f)f.status=yes?"تأیید شد":"رد شد";save();show("لیگ و مسابقات");
-}
-function transferPage(){
- return `<h2>نقل و انتقالات</h2><div class="card">
- <h3>پیشنهاد خرید بازیکن</h3>
- <input id="seller" placeholder="نام کاربری فروشنده">
- <input id="playerOffer" placeholder="نام بازیکن">
- <input id="offerPrice" type="number" placeholder="قیمت پیشنهادی">
- <button onclick="sendOffer()">ارسال پیشنهاد</button></div>
- <div class="card"><h3>پیشنهادهای دریافتی</h3>
- ${db.offers.filter(o=>o.seller===me&&o.status==="در انتظار").map(o=>`<p>${safe(o.buyer)} برای ${safe(o.player)} مبلغ ${fmt(o.price)} پیشنهاد داده است <button onclick="offerAnswer(${o.id},1)">قبول</button><button onclick="offerAnswer(${o.id},0)">رد</button></p>`).join("")||"پیشنهادی نیست"}
- </div>`;
-}
-function sendOffer(){
- let s=$("seller").value.trim(),p=$("playerOffer").value.trim(),v=Number($("offerPrice").value);
- if(!db.users[s]||!p||v<=0)return alert("اطلاعات را درست وارد کن");
- db.offers.push({id:Date.now(),buyer:me,seller:s,player:p,price:v,status:"در انتظار"});save();show("نقل و انتقالات");
-}
-function offerAnswer(id,yes){
- let o=db.offers.find(x=>x.id===id),seller=U(),buyer=db.users[o.buyer];
- if(!yes){o.status="رد شد";save();show("نقل و انتقالات");return}
- let player=buyer.players.find(x=>x.name===o.player);
- if(!player)return alert("بازیکن مورد نظر در ترکیب خریدار پیدا نشد");
- if(buyer.money<o.price)return alert("خریدار پول کافی ندارد");
- buyer.money-=o.price;seller.money+=o.price;
- seller.players.push(player);buyer.players=buyer.players.filter(x=>x!==player);
- o.status="قبول شد";save();show("نقل و انتقالات");
-}
-function honorsPage(){
- let u=U();
- return `<h2>افتخارات باشگاه</h2><div class="card">
- <div class="stat">${u.stars} ★</div>
- <p>هر ۱۰ برد لیگ برتر: یک ستاره</p>
- <p>قهرمانی جام حذفی: یک ستاره</p>
- <p>قهرمانی لیگ قهرمانان آسیا: یک ستاره</p>
- <p>بردهای ثبت‌شده: ${u.wins}</p>
- <h3>ثبت افتخار</h3><select id="honor"><option>قهرمانی جام حذفی</option><option>قهرمانی لیگ قهرمانان آسیا</option></select>
- <button onclick="addHonor()">ثبت افتخار</button>
- </div>`;
-}
-function addHonor(){U().stars++;U().honors.push($("honor").value);save();show("افتخارات")}
-function newsPage(){
- return `<h2>اخبار</h2><div class="card">
- <p>تلگرام: <a href="https://t.me/morabi_mahbob" target="_blank">کانال مربی محبوب</a></p>
- <p>روبیکا: <a href="https://rubika.ir/morabi_mahbob" target="_blank">کانال مربی محبوب</a></p>
- ${db.news.map(n=>`<p>${safe(n)}</p>`).join("")}
- </div>`;
-}
-function adminPage(){
- if(me!=="MAHDI_ADMIN")return "<h2>پنل مدیریت</h2><div class='card'>دسترسی فقط برای مدیر اصلی</div>";
- return `<h2>پنل مدیر اصلی</h2><div class="card">
- <h3>انتشار اطلاعیه</h3><input id="announcement" placeholder="متن اطلاعیه"><button onclick="publish()">انتشار</button>
- <h3>کاربران ثبت‌شده در این مرورگر</h3>
- ${Object.keys(db.users).map(n=>safe(n)+" - "+safe(db.users[n].club)).join("<br>")}
- </div>`;
-}
-function publish(){let n=$("announcement").value.trim();if(n){db.news.unshift(n);save();show("مدیریت")}}
 </script>
 </body>
 </html>
